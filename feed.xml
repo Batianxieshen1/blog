@@ -7,6 +7,13 @@
     <language>zh-CN</language>
     <atom:link href="https://batianxieshen1.github.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>两周合了 14 个 PR：我不是在刷格子，是在建一条流水线</title>
+      <link>https://batianxieshen1.github.io/blog/posts/oss-pipeline.html</link>
+      <guid>https://batianxieshen1.github.io/blog/posts/oss-pipeline.html</guid>
+      <pubDate>Sun, 25 Oct 2026 00:00:00 +0800</pubDate>
+      <description>开源贡献不是刷绿格子，而是一条可复用的流水线：找机会、判价值、过关卡、留记录。</description>
+    </item>
+    <item>
       <title>OpenJob 复盘：把求职串成一条可审阅的流水线</title>
       <link>https://batianxieshen1.github.io/blog/posts/openjob-retro.html</link>
       <guid>https://batianxieshen1.github.io/blog/posts/openjob-retro.html</guid>

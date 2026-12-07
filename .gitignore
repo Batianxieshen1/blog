@@ -1,3 +1,8 @@
 # 本地测试副本（含旧版信息），不部署
 *__acc.html
 __mob.html
+
+# 月度札记草稿（自动化产物，红线：绝不发布）
+revisions/draft-*.md
+# 自动化任务书（内部）
+ZCODE-AUTOMATION-PROMPT.md

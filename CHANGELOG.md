@@ -2,6 +2,15 @@
 
 所有可感知的版本变化都记录在这里。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [Unreleased] 2026-12-07
+
+### Fixed
+- **朝夕线上体验死链**：`zhaxi-sub.vercel.app` 已不可达（国内网络），改指已验证可用的 `batianxieshen1.github.io/zhaxi-sub/`
+- **第四篇札记配套补齐**：`posts/oss-pipeline.html`（10-25 发布）补进 sitemap.xml 与 feed.xml；主页札记计数 3 → 4
+- **札记列表时序**：oss-pipeline 从 9 月两篇中间移回 config-driven 之后（编号 001→004 顺序正确）
+- **P.S. 版本计数去写死**："改了十二版" → "改了一稿又一稿"（真实迭代已远超十二）
+- **无 JS 季节 fallback**：`写于 2026 年秋` → `年冬`（节气脚本会覆盖为"大雪/冬至"，此为兜底）
+
 ## [Unreleased] 2026-10-02
 
 ### Removed
