@@ -260,6 +260,23 @@ nav.hidden { transform: translateY(-100%); }
 .adv .a-stack { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
 .adv .a-stack span { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .14em; color: var(--ink-2); background: var(--paper-2); border-radius: 99px; padding: 3px 10px; }
 
+/* ============ 开源协作条（S — 04，横跨两栏） ============ */
+.oss-band {
+  margin-top: clamp(16px, 2vw, 28px);
+  display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(24px, 3.4vw, 48px);
+  border: 1px solid var(--hairline); border-radius: 18px;
+  padding: clamp(24px, 2.6vw, 36px); background: var(--paper);
+  transition: border-color var(--dur-med) var(--ease), transform var(--dur-med) var(--ease), box-shadow var(--dur-med) var(--ease);
+}
+.oss-band:hover { border-color: rgba(47, 95, 224, .45); transform: translateY(-2px); box-shadow: 0 18px 40px rgba(23, 22, 15, .06); }
+.oss-head .a-idx { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; color: var(--accent); }
+.oss-head h3 { font-size: clamp(17px, 1.8vw, 21px); font-weight: 700; margin: 14px 0 10px; }
+.oss-head p { font-size: 13.5px; color: var(--muted); }
+.oss-head p b { color: var(--ink); }
+.oss-chips { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
+.oss-chips span { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .06em; color: var(--ink-2); background: var(--paper-2); border: 1px solid var(--hairline); border-radius: 99px; padding: 4px 12px; }
+.oss-chips em { font-style: normal; color: var(--accent-ink); }
+
 /* ============ 写作 ============ */
 .post-row { display: grid; grid-template-columns: 110px 1fr auto; gap: clamp(12px, 2vw, 28px); align-items: baseline; padding: 22px 8px; border-bottom: 1px solid var(--hairline); transition: background var(--dur-fast) var(--ease); }
 .post-row:first-of-type { border-top: 1px solid var(--hairline); }
@@ -528,6 +545,7 @@ a.post-row .p-title::before {
   .hero-visual { height: 340px; max-width: 560px; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .about-grid { grid-template-columns: 1fr; }
+  .oss-band { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
   .nav-links { display: none; }
@@ -694,6 +712,15 @@ a.post-row .p-title::before {
           <span class="w-desc">新能源上市公司经营绩效评价与 CPI·PPI·社零波动预测，全流程自动出 Word+PDF 报告。</span>
           <span class="w-result">108 家企业 · 16 指标 · 181 期宏观序列 · 全自动报告</span>
         </a>
+        <div class="work-row rv" data-preview="actionpulse">
+          <span class="w-idx">06</span>
+          <span class="w-name"><a class="w-main" href="https://github.com/Batianxieshen1/ActionPulse" target="_blank" rel="noopener">ActionPulse</a> <a class="w-live" href="https://batianxieshen1.github.io/ActionPulse/" target="_blank" rel="noopener">线上体验 ↗</a></span>
+          <span class="w-tag">TYPESCRIPT · LOCAL-FIRST</span>
+          <span class="w-year">2026</span>
+          <span class="w-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 12L12 2M12 2H4M12 2V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="w-desc">本地优先的任务驾驶舱：可解释的紧迫度排序、单任务专注模式、局域网同步、零后端依赖。把"不知道从哪开始"变成"已经在做"。</span>
+          <span class="w-result">紧迫度可解释 · 专注模式 · LAN 同步 · 零后端依赖</span>
+        </div>
       </div>
       <a class="works-more rv" href="https://github.com/Batianxieshen1" target="_blank" rel="noopener">GitHub 上还有更多 →</a>
     </div>
@@ -705,7 +732,7 @@ a.post-row .p-title::before {
       <div class="sec-label rv"><span class="idx">02</span><b>底色</b><span>STRENGTHS — Numbers behind the works</span></div>
       <p class="sec-intro rv">作品是结出的果实<span class="accent-dot">，</span>这些是往下扎的根。</p>
       <div class="stats rv">
-        <div class="stat"><div class="num" data-count="7">0</div><div class="cap">个开源项目，全部独立完成</div></div>
+        <div class="stat"><div class="num" data-count="8">0</div><div class="cap">个开源项目，全部独立完成</div></div>
         <div class="stat"><div class="num" data-count="12">0</div><div class="cap">人团队统筹 · 融媒体中心副主任</div></div>
         <div class="stat"><div class="num" data-count="5000" data-suffix="+">0</div><div class="cap">单篇最高阅读量 · 月均产出 25 篇</div></div>
         <div class="stat"><div class="num" data-count="400" data-suffix="+">0</div><div class="cap">份问卷样本 · 独立完成调研分析</div></div>
@@ -728,6 +755,16 @@ a.post-row .p-title::before {
           <h3>文字与表达</h3>
           <p>3.4 万字调研报告获市级奖，公众号推文最高 5000+ 阅读。把复杂的事讲清楚，是我最稳定的输出能力。</p>
           <div class="a-stack"><span>推文 / 海报</span><span>调研报告</span><span>产品文档</span></div>
+        </div>
+      </div>
+      <div class="oss-band rv">
+        <div class="oss-head">
+          <div class="a-idx">S — 04</div>
+          <h3>开源协作</h3>
+          <p>不止在自己的仓库里写代码：<b>27 个 PR 已合入 13 个外部开源项目</b>——读规约、跑测试、过维护者审阅，这条流程是熟的。</p>
+        </div>
+        <div class="oss-chips" aria-label="已合入 PR 的开源项目">
+          <span>etcd <em>×4</em></span><span>bbolt <em>×4</em></span><span>raft <em>×3</em></span><span>deer-flow <em>×3</em></span><span>gitea <em>×2</em></span><span>FunASR <em>×2</em></span><span>OpenViking <em>×2</em></span><span>open-code-review <em>×2</em></span><span>grafana</span><span>auger</span><span>etcd-operator</span><span>gofail</span><span>protodoc</span>
         </div>
       </div>
     </div>
@@ -861,6 +898,12 @@ a.post-row .p-title::before {
     <div class="a-title"><i></i>数据研究</div>
     <div class="pv-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="pv-note" style="margin-top:8px">PCA 6 主成分 · 累计贡献 83.98% · SARIMA 预测</div>
+  </div>
+  <div class="pv" data-pv="actionpulse">
+    <div class="a-title"><i></i>ActionPulse · 任务驾驶舱</div>
+    <div class="pv-flow"><b>捕获</b><em>→</em><b>紧迫度排序</b><em>→</em><b>专注</b></div>
+    <div class="pv-big" style="margin-top:10px">3 件<small> 待办 · 1 件此刻</small></div>
+    <div class="pv-note">每项都附排序理由 · 局域网同步</div>
   </div>
 </div>
 

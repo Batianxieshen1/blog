@@ -2,6 +2,12 @@
 
 所有可感知的版本变化都记录在这里。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [Unreleased] 2026-12-08
+
+### Added
+- **造物第 06 件：ActionPulse**（本地优先任务驾驶舱）——作品行 + 悬停预览卡 + 线上体验入口（GitHub Pages）；"底色"统计 7 → 8 个项目
+- **"底色"新增 S—04 开源协作条**：27 个 PR 已合入 13 个外部开源项目（etcd ×4 / bbolt ×4 / raft ×3 / deer-flow ×3 / gitea / grafana / OpenViking / FunASR …），横跨两栏的独立 band，亮暗双主题适配，≤1024px 单栏
+
 ## [Unreleased] 2026-12-07
 
 ### Fixed
