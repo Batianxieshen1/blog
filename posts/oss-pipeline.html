@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
 <title>两周合了 14 个 PR：我不是在刷格子，是在建一条流水线 — 蓝纸</title>
 <meta name="description" content="向 etcd、字节 deer-flow、阿里 FunASR 等 6 家企业/组织的高星项目提交 22 个 PR、合并 14 个——怎么选仓库、怎么避坑、踩了三次的 DCO。">
 <meta name="theme-color" content="#f4f2ec">
@@ -12,141 +13,26 @@
   try {
     var saved = localStorage.getItem("theme");
     var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-    if (dark) document.documentElement.setAttribute("data-theme", "dark");
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
   } catch (e) {}
 })();
 </script>
 <link rel="preconnect" href="https://fonts.loli.net">
 <link rel="preconnect" href="https://gstatic.loli.net" crossorigin>
 <link href="https://fonts.loli.net/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<style>
-@view-transition { navigation: auto; }
-:root {
-  --paper: #f4f2ec; --paper-2: #ece9e0; --card: #fff;
-  --ink: #17160f; --ink-2: #43413a; --muted: #77746a;
-  --hairline: #dcd8cb; --accent: #2f5fe0; --accent-ink: #2449b8;
-  --nav-bg: rgba(244, 242, 236, .82);
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --dur-fast: 160ms; --dur-med: 280ms;
-  --font-body: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-mono: "Space Grotesk", "JetBrains Mono", Consolas, monospace;
-}
-[data-theme="dark"] {
-  --paper: #14130f; --paper-2: #1c1b16; --card: #1b1a15;
-  --ink: #ece9df; --ink-2: #c8c5b9; --muted: #8f8c80;
-  --hairline: #2e2d26; --accent: #7b93f2; --accent-ink: #9db1f5;
-  --nav-bg: rgba(20, 19, 15, .8);
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  font-family: var(--font-body); background: var(--paper); color: var(--ink);
-  line-height: 1.9; -webkit-font-smoothing: antialiased; overflow-x: hidden;
-}
-::selection { background: var(--accent); color: #fff; }
-a { color: inherit; }
-.wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-
-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; transition: background 320ms var(--ease), box-shadow 320ms var(--ease); }
-nav.scrolled { background: var(--nav-bg); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--hairline); }
-.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.logo { font-weight: 700; font-size: 17px; text-decoration: none; display: flex; align-items: center; gap: 8px; }
-.logo .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-.back { font-family: var(--font-mono); font-size: 13px; letter-spacing: .08em; text-decoration: none; color: var(--ink-2); transition: color var(--dur-fast) var(--ease); }
-.back:hover { color: var(--accent-ink); }
-.theme-toggle {
-  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--hairline);
-  display: grid; place-items: center; cursor: pointer; background: transparent; color: var(--ink);
-  transition: border-color 160ms var(--ease), transform 160ms var(--ease);
-}
-.theme-toggle:hover { border-color: var(--ink); transform: translateY(-1px); }
-[data-theme="dark"] .icon-moon { display: none; }
-[data-theme="dark"] .icon-sun { display: block; }
-.icon-sun { display: none; }
-#progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; background: var(--accent); z-index: 200; pointer-events: none; }
-
-header.post-head { padding: 140px 0 0; }
-.post-meta { font-family: var(--font-mono); font-size: 12px; letter-spacing: .16em; color: var(--muted); display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
-.post-meta .stamp {
-  font-family: var(--font-mono); color: var(--accent-ink);
-  border: 1.5px solid var(--accent-ink); border-radius: 6px; padding: 2px 10px;
-  transform: rotate(-2deg); display: inline-block; background: transparent;
-}
-h1.post-title { font-weight: 900; font-size: clamp(26px, 3.4vw, 42px); line-height: 1.4; margin: 18px 0 10px; }
-.post-sub { font-size: clamp(15px, 1.6vw, 17.5px); color: var(--ink-2); max-width: 40em; }
-.post-rule { border: 0; border-top: 1px solid var(--hairline); margin: clamp(30px, 4vw, 48px) 0 0; }
-
-article { max-width: 720px; margin: 0 auto; padding: clamp(36px, 5vw, 64px) 0 0; font-size: 16px; }
-article p { color: var(--ink-2); margin-bottom: 1.35em; }
-article p b { color: var(--ink); }
-article h2 { font-size: clamp(20px, 2.2vw, 26px); font-weight: 700; margin: 2.2em 0 .8em; line-height: 1.5; }
-article h2 .no { font-family: var(--font-mono); font-size: .62em; color: var(--accent-ink); letter-spacing: .12em; vertical-align: 3px; margin-right: 10px; }
-article h3 { font-size: 17px; font-weight: 700; margin: 1.6em 0 .6em; color: var(--ink); }
-article blockquote {
-  border-left: 3px solid var(--accent); background: var(--paper-2);
-  padding: 14px 20px; border-radius: 0 12px 12px 0; margin: 1.4em 0; color: var(--ink-2); font-size: 14.5px;
-}
-article ul, article ol { padding-left: 1.4em; color: var(--ink-2); margin-bottom: 1.35em; }
-article li { margin-bottom: .4em; }
-article strong { color: var(--ink); }
-article pre {
-  background: var(--paper-2); border: 1px solid var(--hairline); border-radius: 12px;
-  padding: 14px 18px; overflow-x: auto; font-family: var(--font-mono);
-  font-size: 13px; color: var(--ink-2); margin: 1.4em 0; line-height: 1.7;
-}
-.kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--hairline); border: 1px solid var(--hairline); border-radius: 14px; overflow: hidden; margin: 1.4em 0; }
-.kpi-row div { background: var(--card); padding: 14px 16px; }
-.kpi-row b { display: block; font-family: var(--font-mono); font-size: 20px; color: var(--ink); font-variant-numeric: tabular-nums; }
-.kpi-row span { font-size: 11.5px; color: var(--muted); }
-.article-cred { font-size: 12.5px; color: var(--muted); border-top: 1px dashed var(--hairline); margin-top: 3em; padding-top: 16px; }
-.article-cred a { color: var(--accent-ink); }
-
-footer.post-foot { margin-top: clamp(56px, 8vw, 96px); border-top: 1px solid var(--hairline); }
-.foot-inner { padding: clamp(32px, 4vw, 52px) 0 clamp(28px, 3vw, 40px); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
-.next { font-size: 14.5px; font-weight: 500; text-decoration: none; color: var(--ink-2); border-bottom: 1px solid var(--hairline); padding-bottom: 3px; transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
-.next:hover { color: var(--accent-ink); border-color: var(--accent-ink); }
-.foot-c { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .1em; color: var(--muted); }
-
-/* ---------- 表格：桌面是表格，窄屏退化成上下两行的条目 ---------- */
-article table { width: 100%; border-collapse: collapse; margin: 28px 0 32px; font-size: 15px; }
-article thead th {
-  text-align: left; padding: 0 14px 10px; border-bottom: 1px solid var(--ink-2);
-  font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
-}
-article tbody td { padding: 12px 14px; border-bottom: 1px solid var(--hairline); vertical-align: top; line-height: 1.65; }
-article tbody tr:last-child td { border-bottom: none; }
-/* 首列是标签：不换行、按内容收窄，把宽度让给右侧的长文本 */
-article tbody td:first-child { white-space: nowrap; width: 1%; font-weight: 500; color: var(--ink-2); }
-
-@media (max-width: 720px) {
-  .kpi-row { grid-template-columns: 1fr; }
-
-  article table, article tbody, article tr, article td { display: block; width: auto; }
-  article thead { display: none; }
-  article tbody tr { padding: 14px 0; border-bottom: 1px solid var(--hairline); }
-  article tbody tr:last-child { border-bottom: none; }
-  article tbody td { padding: 0; border: none; }
-  article tbody td:first-child {
-    white-space: normal; margin-bottom: 5px;
-    font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
-  }
-  article tbody td:last-child { font-size: 15px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-}
-</style>
-
+<link rel="stylesheet" href="../assets/lanzhi-base.css">
+<link rel="stylesheet" href="../assets/lanzhi-post.css">
 </head>
-<body>
+<body data-post="004">
 <div id="progress" aria-hidden="true"></div>
-<nav id="nav">
+<nav class="site-nav" id="nav">
   <div class="wrap nav-inner">
-    <a class="logo" href="../index.html"><span class="dot"></span>蓝纸</a>
-    <div style="display:flex;align-items:center;gap:14px">
-      <a class="back" href="../index.html#writing">← 回主页 · 写作区</a>
+    <div class="nav-brand">
+      <a class="logo" href="../index.html"><span class="dot"></span>蓝纸</a>
+      <a class="portal-link" href="/" title="回到作品总闸">总闸 /</a>
+    </div>
+    <div class="nav-right">
+      <a class="back" href="../index.html#writing">← 回主页 · 札记</a>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深色模式" title="切换深色模式">
         <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.8 6.8 0 0 0 9.8 9.8z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -250,12 +136,12 @@ article tbody td:first-child { white-space: nowrap; width: 1%; font-weight: 500;
     <p>修复是用 <code>--input</code> 从 JSON 文件传完整 payload，而不是用 <code>-f</code> 逐个传参数。</p>
 
     <h2><span class="no">05</span>结果</h2>
-    <p>两周内提交了 <b>22 个 PR</b>，已合并 <b>14 个</b>，覆盖 <b>6 家企业/组织</b>：</p>
+    <p>两周内提交了 <b>22 个 PR</b>，已合并 <b>14 个</b>，覆盖 <b>6 家企业/组织</b>（后续持续推进，目前已累计合入 <b>28 个外部 PR / 14 个项目</b>）：</p>
     <table>
       <thead><tr><th>指标</th><th>数字</th></tr></thead>
       <tbody>
-        <tr><td>已合并</td><td>14</td></tr>
-        <tr><td>在审</td><td>8</td></tr>
+        <tr><td>当期已合并</td><td>14（累计 28）</td></tr>
+        <tr><td>当期在审</td><td>8</td></tr>
         <tr><td>覆盖仓库</td><td>etcd、raft、gofail、auger、etcd-operator、protodoc、bbolt（CNCF）；deer-flow（字节）；FunASR（阿里）；ant-design-mobile（蚂蚁）；grafana（Grafana Labs）</td></tr>
         <tr><td>最大项目</td><td>deer-flow 84k★、grafana 77k★、etcd 52k★</td></tr>
         <tr><td>平均提交→合并</td><td>&lt; 48 小时</td></tr>
@@ -270,90 +156,30 @@ article tbody td:first-child { white-space: nowrap; width: 1%; font-weight: 500;
       <li><b>小 PR 大价值。</b>一个带回归测试的 bug 修复 &gt; 十个 typo 修复。前者证明你理解了问题并且能写测试，后者只证明你会打字。</li>
       <li><b>方法论比数量重要。</b>能讲清楚「为什么选这个仓库、这个问题」比「我提了 100 个 PR」更有说服力。面试时被问到「最近在做什么」，你要能从「我怎么筛仓库」讲到「我怎么复现 bug」再到「我怎么验证修复没有引入新问题」——这条线讲下来，面试官看到的不只是代码，是你的工程思维。</li>
     </ul>
-    <p class="article-cred">所有 PR 都公开在我的 GitHub 主页上（<a href="https://github.com/Batianxieshen1" target="_blank" rel="noopener">@Batianxieshen1</a>）。数据和分析文件在本地 agent 仓库的 oss-targets 目录里。</p>
+    <p class="article-cred">所有 PR 都公开在我的 GitHub 主页上（<a href="https://github.com/Batianxieshen1" target="_blank" rel="noopener noreferrer">@Batianxieshen1</a>）。数据和分析文件在本地 agent 仓库的 oss-targets 目录里。</p>
   </article>
 
   <section class="comments" aria-label="留言与讨论">
     <hr class="post-rule">
     <h2 class="c-title">留言与讨论</h2>
     <div id="giscus-mount"></div>
-    <noscript><p class="c-fallback">留言功能需要 JavaScript，也可以直接 <a href="https://github.com/Batianxieshen1/blog/discussions" target="_blank" rel="noopener">去 GitHub 讨论区</a>。</p></noscript>
+    <noscript><p class="c-fallback">留言功能需要 JavaScript，也可以直接 <a href="https://github.com/Batianxieshen1/blog/discussions" target="_blank" rel="noopener noreferrer">去 GitHub 讨论区</a>。</p></noscript>
   </section>
 </div>
 
 <footer class="post-foot">
   <div class="wrap foot-inner">
-    <a class="next" href="config-driven.html">上一篇：配置驱动思维 →</a>
-    <a class="next" href="https://github.com/Batianxieshen1/blog/discussions" target="_blank" rel="noopener">💬 去讨论区留言</a>
-    <span class="foot-c">© 2026 蓝纸 · 机器生成初稿 · 人工复核发布</span>
+    <div class="post-nav">
+      <a class="next" href="config-driven.html">← 上一篇：配置驱动思维</a>
+      <a class="next" href="data-research.html">档案：数据研究两篇 →</a>
+    </div>
+    <div class="post-foot-meta">
+      <a class="next" href="https://github.com/Batianxieshen1/blog/discussions" target="_blank" rel="noopener noreferrer">💬 去讨论区留言</a>
+      <span class="foot-c">© 2026 蓝纸 · 机器生成初稿 · 人工复核发布</span>
+    </div>
   </div>
 </footer>
 
-<script>
-(function () {
-  "use strict";
-  var nav = document.getElementById("nav");
-  window.addEventListener("scroll", function () {
-    nav.classList.toggle("scrolled", window.scrollY > 24);
-  });
-
-  /* ---------- giscus 评论区 ---------- */
-  var mount = document.getElementById("giscus-mount");
-  if (mount) {
-    var s = document.createElement("script");
-    s.src = "https://giscus.app/client.js";
-    s.setAttribute("data-repo", "Batianxieshen1/blog");
-    s.setAttribute("data-repo-id", "R_kgDOLzYzLw");
-    s.setAttribute("data-category", "Announcements");
-    s.setAttribute("data-category-id", "DIC_kwDOLzYzLs4CaB2m");
-    s.setAttribute("data-mapping", "pathname");
-    s.setAttribute("data-strict", "1");
-    s.setAttribute("data-reactions-enabled", "1");
-    s.setAttribute("data-emit-metadata", "0");
-    s.setAttribute("data-input-position", "top");
-    s.setAttribute("data-theme", "preferred_color_scheme");
-    s.setAttribute("data-lang", "zh-CN");
-    s.setAttribute("data-loading", "lazy");
-    s.crossOrigin = "anonymous";
-    s.async = true;
-    mount.appendChild(s);
-  }
-
-  /* ---------- 主题切换（同步 meta 与 giscus 评论区） ---------- */
-  var tt = document.getElementById("theme-toggle");
-  if (tt) {
-    tt.addEventListener("click", function () {
-      var root = document.documentElement;
-      var dark = root.getAttribute("data-theme") === "dark";
-      if (dark) root.removeAttribute("data-theme");
-      else root.setAttribute("data-theme", "dark");
-      try { localStorage.setItem("theme", dark ? "light" : "dark"); } catch (e) {}
-      var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute("content", dark ? "#f4f2ec" : "#14130f");
-      var iframe = document.querySelector("iframe.giscus-frame");
-      if (iframe) {
-        iframe.contentWindow.postMessage({ giscus: { setConfig: { theme: dark ? "dark" : "light" } } }, "https://giscus.app");
-      }
-    });
-  }
-
-  /* ---------- 读到文末盖「已阅」小章 ---------- */
-  var readKey = "lz-read-004";
-  var marked = false;
-  try { marked = localStorage.getItem(readKey) === "1"; } catch (e) {}
-  function markRead() {
-    if (marked) return;
-    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 80) {
-      marked = true;
-      try { localStorage.setItem(readKey, "1"); } catch (e) {}
-      window.removeEventListener("scroll", markRead);
-    }
-  }
-  if (!marked) {
-    window.addEventListener("scroll", markRead, { passive: true });
-    markRead();
-  }
-})();
-</script>
+<script src="../assets/lanzhi-post.js" defer></script>
 </body>
 </html>
