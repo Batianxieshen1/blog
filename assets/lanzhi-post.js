@@ -22,13 +22,17 @@
   function currentTheme() {
     return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
   }
+  var tt = document.getElementById("theme-toggle");
   function syncThemeMeta(theme) {
+    if (tt) {
+      tt.title = theme === "dark" ? "切换浅色模式" : "切换深色模式";
+      tt.setAttribute("aria-label", tt.title);
+    }
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", theme === "dark" ? "#14130f" : "#f4f2ec");
   }
   syncThemeMeta(currentTheme());
 
-  var tt = document.getElementById("theme-toggle");
   if (tt) {
     tt.addEventListener("click", function () {
       var next = currentTheme() === "dark" ? "light" : "dark";
